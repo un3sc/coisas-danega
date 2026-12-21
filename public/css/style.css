@@ -1,0 +1,156 @@
+:root{--bordo:#4a0e1b;--bordo2:#6b1429;--ouro:#c8a24a;--ouro2:#e6cf8f;--fundo:#fbf6f4;--rosa:#f6ded2;--texto:#2a1a1e;--cinza:#7a6a6e;--linha:#ead9d4;--raio:4px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.6}
+h1,h2,h3,.logo,.hero-frase{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ouro)}
+
+/* aviso (Misha) */
+.aviso{background:var(--bordo);color:var(--ouro2);font-size:.78rem;letter-spacing:.08em;text-align:center;padding:.45rem 1rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+
+/* topo (Camila Klein: logo central, nav limpa) */
+.topo{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.topo-linha{display:flex;align-items:center;justify-content:center;position:relative;padding:.9rem 1.2rem .4rem}
+.logo{font-size:2rem;color:var(--bordo);text-decoration:none;white-space:nowrap;letter-spacing:.04em;line-height:1.1}
+.logo{display:inline-flex;align-items:center;gap:.65rem}
+.logo-marca{width:44px;height:44px;border-radius:50%;flex:none}
+.btn-carrinho{position:absolute;right:1.2rem;top:50%;transform:translateY(-35%);display:flex;align-items:center;gap:.4rem;background:none;border:0;cursor:pointer;color:var(--bordo);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.btn-carrinho svg{width:24px;height:24px}
+.qtd-bolha{background:var(--bordo);color:var(--ouro2);border-radius:99px;min-width:1.35rem;height:1.35rem;display:grid;place-items:center;font-size:.72rem;letter-spacing:0}
+.menu{display:flex;justify-content:center;gap:1.6rem;overflow-x:auto;padding:.2rem 1.2rem .7rem;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{background:none;border:0;cursor:pointer;white-space:nowrap;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem 0;border-bottom:1px solid transparent;color:var(--texto)}
+.menu button:hover,.menu button.ativo{border-color:var(--bordo);color:var(--bordo)}
+
+/* hero (banner largo estilo Misha) */
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(440px,42vw,580px);padding:4rem 1.5rem 4rem clamp(1.5rem,9vw,8rem);color:#fff;background:linear-gradient(90deg,rgba(74,14,27,.9) 0%,rgba(74,14,27,.6) 36%,rgba(74,14,27,0) 62%),url(../img/hero-fundo.webp) right center/cover no-repeat,var(--bordo)}
+.hero-txt{max-width:560px;margin:0}
+.hero-frase{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.08;color:var(--ouro2);margin:.5rem 0 1rem;font-weight:600}
+.hero p{margin-bottom:1.6rem;color:#eadbdd}
+.hero p.eyebrow{margin-bottom:0;color:var(--ouro)}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-logo{justify-self:start;width:min(360px,60vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px var(--bordo2),0 0 0 11px var(--ouro),0 18px 60px rgba(0,0,0,.45)}
+.btn{display:inline-block;background:var(--ouro);color:var(--bordo);border:1px solid var(--ouro);border-radius:var(--raio);padding:.8rem 1.8rem;font-weight:500;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ouro2);border-color:var(--ouro2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-linha{background:transparent;color:var(--ouro2)}
+.btn-linha:hover{background:rgba(255,255,255,.1);border-color:var(--ouro2)}
+
+/* faixa de benefícios (Misha) */
+.beneficios{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;max-width:1200px;margin:0 auto;padding:2rem 1rem;text-align:center}
+.beneficios svg{width:32px;height:32px;color:var(--bordo);margin-bottom:.3rem}
+.beneficios h3{font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--bordo)}
+.beneficios p{font-size:.82rem;color:var(--cinza);line-height:1.4}
+
+/* categorias em blocos (Camila Klein "Descubra") */
+.colecoes{max-width:1200px;margin:1rem auto 0;padding:0 1rem}
+.sec-titulo{font-size:2rem;color:var(--bordo);text-align:center;margin-bottom:1.2rem}
+.colecoes-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.tile{position:relative;aspect-ratio:3/4;border:0;border-radius:var(--raio);cursor:pointer;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.1rem;padding:1.2rem;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.t1{--c1:#7a1a30;--c2:#4a0e1b}.t2{--c1:#5a1226;--c2:#2e0710}.t3{--c1:#4a3a40;--c2:#26181d}.t4{--c1:#5c4b52;--c2:#33242a}
+.tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover .tile-img{transform:scale(1.06)}
+.tile b,.tile small,.tile em{position:relative;z-index:1}
+.tile small{color:var(--ouro2);font-size:.8rem}
+.tile em{font-style:normal;margin-top:.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ouro);padding-bottom:2px;color:var(--ouro2)}
+
+/* vitrine (cards no estilo Camila Klein / Fe Bijus) */
+.vitrine{max-width:1200px;margin:3.5rem auto;padding:0 1rem}
+.vitrine-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--linha)}
+.vitrine h2{font-size:2.2rem;color:var(--bordo)}
+#busca{padding:.65rem 1rem;border:1px solid var(--linha);background:#fff;border-radius:99px;font:inherit;min-width:260px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem 1.2rem}
+.card{background:none;border:0;cursor:pointer;text-align:center;padding:0}
+.foto{aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:var(--raio);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.foto svg{width:34%;stroke:var(--ouro);stroke-width:2;transition:transform .4s}
+.card:hover .foto svg{transform:scale(1.12)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .foto img{transform:scale(1.05)}
+.selo{position:absolute;top:.7rem;left:.7rem;background:var(--ouro);color:var(--bordo);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .6rem;border-radius:2px}
+.card-info{padding:.8rem .2rem 0}
+.card-info small{color:var(--cinza);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.card-info h3{font-family:'Jost',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;margin:.15rem 0}
+.preco{color:var(--bordo);font-weight:500}
+.preco s{color:var(--cinza);font-weight:400;margin-right:.5rem;font-size:.9rem}
+.card-cta{display:block;margin:.8rem auto 0;width:100%;border:1px solid var(--bordo);color:var(--bordo);padding:.55rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border-radius:var(--raio);transition:.2s}
+.card:hover .card-cta{background:var(--bordo);color:var(--ouro2)}
+.vazio{grid-column:1/-1;padding:2rem;text-align:center;color:var(--cinza)}
+
+/* faixa de promoções */
+.faixa{background:var(--rosa);text-align:center;padding:3.5rem 1rem}
+.faixa h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--bordo);margin:.3rem 0 1.2rem}
+.faixa .btn{background:var(--bordo);border-color:var(--bordo);color:var(--ouro2)}
+.faixa .btn:hover{background:var(--bordo2)}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:3rem auto;padding:0 1rem;text-align:center}
+.info h3{color:var(--bordo);font-size:1.5rem}
+.info p{color:var(--cinza)}
+
+/* rodapé em colunas (Misha / Camila Klein) */
+.rodape{background:var(--bordo);color:#eadbdd;padding:3rem 1.2rem 1.5rem}
+.rodape-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;max-width:1200px;margin:0 auto}
+.rodape .logo{color:var(--ouro);display:block;margin-bottom:.4rem}
+.rodape-frase{max-width:260px;font-size:.92rem}
+.rodape h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:.7rem;font-weight:500}
+.rodape button,.rodape a{display:block;background:none;border:0;padding:.2rem 0;color:#eadbdd;text-decoration:none;cursor:pointer;text-align:left;font-size:.92rem}
+.rodape button:hover,.rodape a:hover{color:var(--ouro2)}
+.pgto{font-size:.85rem;margin-top:.5rem;color:var(--ouro2)}
+.copy{max-width:1200px;margin:2rem auto 0;padding-top:1rem;border-top:1px solid rgba(230,207,143,.25);font-size:.78rem;text-align:center;color:#c9b3b6}
+
+/* WhatsApp flutuante (Fe Bijus) */
+.zap-flutuante{position:fixed;right:1rem;bottom:1rem;z-index:9;width:54px;height:54px;border-radius:50%;background:var(--bordo);color:var(--ouro2);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);border:1px solid var(--ouro)}
+.zap-flutuante svg{width:28px;height:28px}
+
+/* modal e sacola */
+dialog{border:0;border-radius:var(--raio);padding:0;width:min(760px,94vw);max-height:92vh;overflow:auto;margin:auto;background:var(--fundo)}
+dialog::backdrop{background:rgba(30,5,12,.6)}
+.modal{display:grid;grid-template-columns:1fr 1fr}
+.modal .foto{border-radius:0;height:100%;aspect-ratio:auto;min-height:320px}
+.modal-info{padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.modal-info small{letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);font-size:.72rem}
+.modal-info h2{font-size:2rem;color:var(--bordo);line-height:1.1}
+.modal-info .fechar{align-self:flex-end;background:none;border:0;font-size:1.2rem;cursor:pointer}
+.modal-info .btn{background:var(--bordo);border-color:var(--bordo);color:var(--ouro2);margin-top:.5rem}
+.modal-info .btn:disabled{opacity:.4}
+.gaveta{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--fundo);z-index:30;display:flex;flex-direction:column}
+.gaveta[hidden],.fundo[hidden]{display:none}
+.fundo{position:fixed;inset:0;background:rgba(30,5,12,.5);z-index:20}
+.gaveta-topo{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--linha)}
+.gaveta-topo h2{color:var(--bordo);font-size:1.6rem}
+.gaveta-topo button{background:none;border:0;font-size:1.2rem;cursor:pointer}
+.itens{flex:1;overflow:auto;padding:1rem 1.2rem}
+.item{display:flex;justify-content:space-between;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--linha)}
+.qtd{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.qtd button{width:1.8rem;height:1.8rem;border:1px solid var(--linha);background:#fff;border-radius:var(--raio);cursor:pointer}
+.remover{background:none;border:0;color:var(--cinza);cursor:pointer;text-decoration:underline}
+.gaveta-rodape{padding:1.2rem;border-top:1px solid var(--linha);display:grid;gap:.7rem;background:#fff}
+.gaveta-rodape input{padding:.7rem;border:1px solid var(--linha);border-radius:var(--raio);font:inherit}
+.gaveta-rodape .btn{background:var(--bordo);border-color:var(--bordo);color:var(--ouro2);text-align:center}
+.total{display:flex;justify-content:space-between;font-size:1.1rem}
+
+@media(max-width:900px){.beneficios{grid-template-columns:repeat(3,1fr)}.rodape-grade{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .aviso-2{display:none}
+  .hero{min-height:0;padding:3rem 1.2rem 14rem;align-items:flex-start;background:linear-gradient(180deg,var(--bordo) calc(100% - 15rem),rgba(74,14,27,0) calc(100% - 10rem)),url(../img/hero-fundo.webp) 86% bottom/auto 15rem no-repeat,var(--bordo)}
+  .colecoes-grade{grid-template-columns:1fr 1fr}
+  .beneficios{grid-template-columns:1fr 1fr}
+  .info,.modal{grid-template-columns:1fr}
+  .logo{font-size:1.6rem}
+  .menu{justify-content:flex-start}
+  .btn-carrinho .rot{display:none}
+  .grade{grid-template-columns:1fr 1fr;gap:1.5rem .7rem}
+  #busca{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* avisos com 3 itens e ícones preenchidos */
+.beneficios{grid-template-columns:repeat(3,1fr)}
+.icone-cheio,.zap-flutuante svg.icone-cheio,.beneficios svg.icone-cheio{fill:currentColor;stroke:none}
+@media(max-width:760px){.beneficios{grid-template-columns:1fr}}
+
+.zap-flutuante::after{content:attr(data-dica);position:absolute;right:calc(100% + 10px);white-space:nowrap;background:var(--bordo);color:var(--ouro2);padding:.4rem .8rem;border-radius:4px;font-size:.85rem;opacity:0;pointer-events:none;transition:.2s}
+.zap-flutuante:hover::after,.zap-flutuante:focus-visible::after{opacity:1}

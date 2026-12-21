@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coisas da Nega</title>
+<meta name="description" content="Bijuterias, semijoias, aço inox e prata 925. Beleza nos detalhes. Personalidade em cada escolha.">
+<meta name="theme-color" content="#4a0e1b">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-linha">
+    <a href="#" class="logo" aria-label="Coisas da Nega">
+      <img class="logo-marca" src="img/marca.png" alt="" width="44" height="44">
+      <span>Coisas da Nega</span>
+    </a>
+    <button class="btn-carrinho" id="abrirCarrinho" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="rot">Sacola</span> <span id="qtdCarrinho" class="qtd-bolha">0</span>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Categorias"></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-txt">
+    <p class="eyebrow">Acessórios femininos</p>
+    <h1 class="hero-frase">Beleza nos detalhes.<br>Personalidade em cada escolha.</h1>
+    <p>Bijuterias, semijoias, aço inox e prata 925 para mulheres que sabem o que querem.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#vitrine">Ver peças</a>
+      <button class="btn btn-linha" data-f="novo">Novidades</button>
+    </div>
+  </div>
+</section>
+
+<section class="beneficios" aria-label="Vantagens">
+  <div><svg class="icone-cheio" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><h3>Pix</h3><p>Pagamento combinado no pedido</p></div>
+  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><h3>Envio para todo o Brasil</h3><p>Frete combinado no pedido</p></div>
+  <div><svg class="icone-cheio" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><h3>Pedido pelo WhatsApp</h3><p>Atendimento direto com a loja</p></div>
+</section>
+
+<section class="colecoes" aria-label="Compre por categoria">
+  <h2 class="sec-titulo">Compre por categoria</h2>
+  <div class="colecoes-grade">
+    <button data-f="bijuteria" class="tile t1"><img class="tile-img" src="img/cat-bijuteria.webp" alt="" loading="lazy" width="900" height="1200"><b>Bijuterias</b><small>Para todo dia</small><em>Descubra</em></button>
+    <button data-f="semijoia" class="tile t2"><img class="tile-img" src="img/cat-semijoia.webp" alt="" loading="lazy" width="900" height="1200"><b>Semijoias</b><small>Banho de ouro e ródio</small><em>Descubra</em></button>
+    <button data-f="inox" class="tile t3"><img class="tile-img" src="img/cat-inox.webp" alt="" loading="lazy" width="900" height="1200"><b>Aço inox</b><small>316L, não escurece</small><em>Descubra</em></button>
+    <button data-f="prata" class="tile t4"><img class="tile-img" src="img/cat-prata.webp" alt="" loading="lazy" width="900" height="1200"><b>Prata 925</b><small>Peças para durar</small><em>Descubra</em></button>
+  </div>
+</section>
+
+<main id="vitrine" class="vitrine">
+  <div class="vitrine-topo">
+    <h2 id="tituloLista">Todas as peças</h2>
+    <input type="search" id="busca" placeholder="Buscar brinco, colar, anel..." aria-label="Buscar produtos">
+  </div>
+  <div class="grade" id="grade"></div>
+</main>
+
+<section class="faixa">
+  <p class="eyebrow">Promoções</p>
+  <h2>Peças com preço especial</h2>
+  <button class="btn" data-f="promo">Ver promoções</button>
+</section>
+
+<section class="info">
+  <div><h3>Pagamento</h3><p>Pix e cartão. Finalize seu pedido pelo WhatsApp.</p></div>
+  <div><h3>Entrega</h3><p>Enviamos para todo o Brasil. Frete combinado no pedido.</p></div>
+  <div><h3>Trocas</h3><p>Até 7 dias após o recebimento, com a peça sem uso.</p></div>
+</section>
+
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div>
+      <p class="logo">Coisas da Nega</p>
+      <p class="rodape-frase">Beleza nos detalhes. Personalidade em cada escolha.</p>
+    </div>
+    <div>
+      <h4>Comprar</h4>
+      <button data-f="novo">Novidades</button>
+      <button data-f="top">Mais vendidos</button>
+      <button data-f="promo">Promoções</button>
+      <button data-f="todos">Todas as peças</button>
+    </div>
+    <div>
+      <h4>Categorias</h4>
+      <button data-f="bijuteria">Bijuterias</button>
+      <button data-f="semijoia">Semijoias</button>
+      <button data-f="inox">Aço inox</button>
+      <button data-f="prata">Prata 925</button>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a class="js-zap" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/coisasdanega7" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/coisasdanega7" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <p class="copy">© Coisas da Nega. Todos os direitos reservados.</p>
+</footer>
+
+<a class="zap-flutuante js-zap" href="#" target="_blank" rel="noopener" aria-label="Fale com a Nega" data-dica="Fale com a Nega">
+  <svg class="icone-cheio" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<dialog id="modalProduto"></dialog>
+
+<aside class="gaveta" id="gaveta" aria-label="Sacola de compras" hidden>
+  <div class="gaveta-topo"><h2>Sua sacola</h2><button id="fecharCarrinho" aria-label="Fechar">✕</button></div>
+  <div id="itens" class="itens"></div>
+  <div class="gaveta-rodape">
+    <p class="total">Total <strong id="total">R$ 0,00</strong></p>
+    <input id="nomeCliente" placeholder="Seu nome" aria-label="Seu nome">
+    <button class="btn" id="finalizar">Enviar pedido pelo WhatsApp</button>
+  </div>
+</aside>
+<div class="fundo" id="fundo" hidden></div>
+
+<script src="js/data.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

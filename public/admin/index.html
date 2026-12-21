@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de vendas | Coisas da Nega</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<form id="login">
+  <p class="marca">Coisas da Nega</p>
+  <p>Entre para acompanhar suas vendas.</p>
+  <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+  <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+  <button>Entrar</button>
+</form>
+
+<div id="painel" hidden>
+  <aside>
+    <p class="marca">Coisas da Nega</p>
+    <nav>
+      <button data-tela="inicio" class="ativo">Visão geral</button>
+      <button data-tela="pedidos">Pedidos <span id="bolha" class="bolha"></span></button>
+      <button data-tela="historico">Vendas</button>
+      <button data-tela="produtos">Estoque</button>
+      <button data-tela="promocoes">Promoções</button>
+      <button data-tela="cadastro">Nova peça</button>
+    </nav>
+    <button id="sair">Sair</button>
+  </aside>
+
+  <main>
+    <header><h1 id="titulo">Visão geral</h1><label>Mês <input type="month" id="mes"></label></header>
+
+    <section id="inicio">
+      <div id="resumo" class="indicadores"></div>
+      <div class="bloco"><h2>Faturamento por dia</h2><div id="grafico" class="grafico"></div></div>
+      <div class="duas">
+        <div class="bloco"><h2>Mais vendidos</h2><div id="top"></div></div>
+        <div class="bloco"><h2>Repor estoque</h2><div id="repor"></div></div>
+      </div>
+    </section>
+
+    <section id="pedidos" hidden><div id="pendentes" class="pedidos"></div></section>
+    <section id="historico" hidden><div class="bloco rolagem" id="vendas"></div></section>
+
+    <section id="produtos" hidden>
+      <input type="search" id="busca" placeholder="Buscar por nome ou referência" aria-label="Buscar peça">
+      <button id="importar" hidden>Importar produtos iniciais</button>
+      <div class="bloco rolagem" id="estoque"></div>
+    </section>
+
+    <section id="promocoes" hidden>
+      <form id="formPromo" class="bloco">
+        <label>Peça<select id="promoPeca" required></select></label>
+        <label>Preço promocional (R$)<input id="promoPreco" type="number" step="0.01" min="0.01" required></label>
+        <label>Válida até<input id="promoFim" type="date" required></label>
+        <button>Aplicar</button>
+      </form>
+      <div class="bloco rolagem" id="listaPromos"></div>
+    </section>
+
+    <section id="cadastro" hidden>
+      <form id="nova" class="bloco">
+        <label class="largo">Modelo<select id="modelo" name="modelo"></select></label>
+        <p class="largo">Referência gerada: <strong id="previaRef"></strong></p>
+        <label>Nome<input name="nome" required></label>
+        <label>Categoria<select name="cat"><option value="bijuteria">Bijuterias</option><option value="semijoia">Semijoias</option><option value="inox">Aço inox</option><option value="prata">Prata 925</option></select></label>
+        <label>Cor / Material<select id="cor" name="cor"><option value="">Nenhuma</option><option>Dourado</option><option>Prata</option><option>Azul</option><option>Amarelo</option><option>Branco</option></select></label>
+        <label>Preço (R$)<input name="preco" type="number" step="0.01" min="0.01" required></label>
+        <label>Quantidade<input name="estoque" type="number" min="0" required></label>
+        <label class="largo">Descrição<input name="desc" required></label>
+        <div class="largo">
+          <p><strong>Imagem do produto</strong></p>
+          <small>
+            A imagem será localizada automaticamente pela referência.
+            Exemplo: BJ-004.jpg
+          </small>
+        </div>
+        <button>Cadastrar peça</button>
+      </form>
+    </section>
+  </main>
+</div>
+<div id="aviso" role="status" hidden></div>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

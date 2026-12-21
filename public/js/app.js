@@ -1,0 +1,207 @@
+import { db, collection, doc, setDoc, onSnapshot, serverTimestamp } from "./firebase.js";
+
+let PRODUTOS = [], carregado = false, avisos = [];
+const $ = (s) => document.querySelector(s);
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const CORES = { bijuteria: ["#7a1a30", "#4a0e1b"], semijoia: ["#5a1226", "#2e0710"], inox: ["#4a3a40", "#26181d"], prata: ["#5c4b52", "#33242a"] };
+const ICONE = '<svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="12"/><path d="M18 14l6-6 6 6-6 6z"/></svg>';
+const FILTROS = [["todos", "Tudo"], ["novo", "Novidades"], ["bijuteria", "Bijuterias"], ["semijoia", "Semijoias"], ["inox", "Aço inox"], ["prata", "Prata 925"], ["top", "Mais vendidos"], ["promo", "Promoções"]];
+
+let filtro = "todos", termo = "";
+let carrinho = [];
+try { carrinho = JSON.parse(localStorage.getItem("cdn_carrinho")) || []; } catch (e) {}
+
+const salvar = () => { try { localStorage.setItem("cdn_carrinho", JSON.stringify(carrinho)); } catch (e) {} };
+const achar = (id) => PRODUTOS.find((p) => p.id === id);
+const subtotal = () => carrinho.reduce((s, i) => s + (achar(i.id)?.preco || 0) * i.q, 0);
+const passa = (p) => {
+  const okF = filtro === "todos" || p.cat === filtro || (filtro === "novo" && p.novo) || (filtro === "top" && p.top) || (filtro === "promo" && p.precoAntigo);
+  return okF && ((p.nome + " " + p.desc + " " + (p.cor || ""))).toLowerCase().includes(termo.toLowerCase());
+};
+
+
+const EXTENSOES_IMAGEM = ["png", "jpg", "jpeg", "webp"];
+
+function foto(p) {
+  const [c1, c2] = CORES[p.cat] || CORES.bijuteria;
+
+  const selo = p.estoque === 0
+    ? "Esgotado"
+    : p.precoAntigo
+      ? "-" + Math.round((1 - p.preco / p.precoAntigo) * 100) + "%"
+      : p.novo ? "Novo" : "";
+
+  const referencia = String(p.ref || "").trim().toUpperCase();
+
+  const nomes = referencia
+    ? [
+        referencia,
+        ...Array.from({ length: 5 }, (_, i) => `${referencia}-${i + 1}`)
+      ]
+    : [];
+
+  const candidatos = nomes.flatMap(nome =>
+    EXTENSOES_IMAGEM.map(ext => `img/produtos/${nome}.${ext}`)
+  );
+
+  const caminhos = [...new Set([
+    ...(p.foto ? [p.foto] : []),
+    ...candidatos
+  ])];
+
+  const imagem = caminhos.length
+    ? `<img
+        src="${caminhos[0]}"
+        alt="${p.nome}"
+        data-imagens="${encodeURIComponent(JSON.stringify(caminhos))}"
+        data-tentativa="0"
+      >`
+    : ICONE;
+
+  return `
+    <div class="foto" style="--c1:${c1};--c2:${c2}">
+      ${imagem}
+      ${selo ? `<span class="selo">${selo}</span>` : ""}
+    </div>
+  `;
+}
+
+// Procura automaticamente a próxima imagem quando uma não existe.
+document.addEventListener("error", (e) => {
+  const img = e.target;
+
+  if (!(img instanceof HTMLImageElement) || !img.dataset.imagens) {
+    return;
+  }
+
+  let caminhos;
+
+  try {
+    caminhos = JSON.parse(decodeURIComponent(img.dataset.imagens));
+  } catch (erro) {
+    img.outerHTML = ICONE;
+    return;
+  }
+
+  const proxima = Number(img.dataset.tentativa || 0) + 1;
+
+  if (proxima < caminhos.length) {
+    img.dataset.tentativa = String(proxima);
+    img.src = caminhos[proxima];
+  } else {
+    img.outerHTML = ICONE;
+  }
+}, true);
+
+function aplicarPromo(p) {
+  const hoje = new Date().toLocaleDateString("sv-SE");
+  if (p.precoPromo && p.promoFim >= hoje) return { ...p, precoAntigo: p.preco, preco: p.precoPromo };
+  return p;
+}
+
+const precoHtml = (p) => `<p class="preco">${p.precoAntigo ? `<s>${brl(p.precoAntigo)}</s>` : ""}${brl(p.preco)}${p.precoAntigo && p.promoFim ? `<br><small>Válido até ${p.promoFim.split("-").reverse().join("/")}</small>` : ""}</p>`;
+
+function menu() {
+  $("#menu").innerHTML = FILTROS.map(([k, n]) => `<button data-f="${k}" class="${k === filtro ? "ativo" : ""}">${n}</button>`).join("");
+}
+function vitrine() {
+  if (!carregado) { $("#grade").innerHTML = '<p class="vazio">Carregando peças…</p>'; return; }
+  const lista = PRODUTOS.filter(passa);
+  const nome = FILTROS.find((f) => f[0] === filtro)[1];
+  $("#tituloLista").textContent = filtro === "todos" ? "Todas as peças" : nome;
+  $("#grade").innerHTML = lista.length
+    ? lista.map((p) => `<button class="card" data-id="${p.id}">${foto(p)}<div class="card-info"><small>${CATEGORIAS[p.cat]}</small><h3>${p.nome}</h3>${precoHtml(p)}<span class="card-cta">${p.estoque === 0 ? "Esgotado" : "Comprar"}</span></div></button>`).join("")
+    : '<p class="vazio">Nenhuma peça encontrada. Tente outra busca ou categoria.</p>';
+}
+function aplicarFiltro(f) { filtro = f; menu(); vitrine(); $("#vitrine").scrollIntoView({ behavior: "smooth" }); }
+
+function abrirProduto(id) {
+  const p = achar(id), m = $("#modalProduto");
+  m.innerHTML = `<div class="modal">${foto(p)}<div class="modal-info"><button class="fechar" aria-label="Fechar">✕</button>
+    <small>${CATEGORIAS[p.cat]} · Ref. ${p.ref}</small><h2>${p.nome}</h2>${precoHtml(p)}<p>${p.desc}</p>
+    ${p.cor ? `<p><b>Cor:</b> ${p.cor}</p>` : ""}${p.estoque > 0 ? (p.estoque <= 3 ? `Restam ${p.estoque} unidades` : "Disponível") : "Esgotado"}</p>
+    <button class="btn" data-add="${p.id}" ${p.estoque === 0 ? "disabled" : ""}>Adicionar à sacola</button></div></div>`;
+  m.showModal();
+}
+
+function add(id) {
+  const p = achar(id), it = carrinho.find((i) => i.id === id);
+  if (!p || p.estoque < 1) return;
+  if (it) { if (it.q < p.estoque) it.q++; } else carrinho.push({ id, q: 1 });
+  salvar(); desenhar(); abrirGaveta();
+}
+function desenhar() {
+  $("#qtdCarrinho").textContent = carrinho.reduce((s, i) => s + i.q, 0);
+  $("#total").textContent = brl(subtotal());
+  $("#itens").innerHTML = avisos.map((t) => `<p role="alert"><b>${t}</b></p>`).join("") + (carrinho.length ? carrinho.filter((i) => achar(i.id)).map((i) => {
+    const p = achar(i.id);
+    return `<div class="item"><div><b>${p.nome}</b><br><small>${brl(p.preco)}</small><div class="qtd"><button data-q="${p.id}" data-d="-1" aria-label="Diminuir">−</button>${i.q}<button data-q="${p.id}" data-d="1" aria-label="Aumentar">+</button></div></div><div><b>${brl(p.preco * i.q)}</b><br><button class="remover" data-rm="${p.id}">Remover</button></div></div>`;
+  }).join("") : '<p class="vazio">Sua sacola está vazia. Escolha uma peça para começar.</p>');
+}
+const abrirGaveta = () => { $("#gaveta").hidden = false; $("#fundo").hidden = false; };
+const fecharGaveta = () => { $("#gaveta").hidden = true; $("#fundo").hidden = true; };
+
+// Tira esgotados e reduz o que passou do estoque atual. Retorna true se mudou algo.
+function ajustarSacola() {
+  if (!carregado) return false;
+  const novos = [];
+  carrinho = carrinho.filter((i) => {
+    const p = achar(i.id);
+    if (!p || p.estoque < 1) { novos.push(`${p ? p.nome : "Uma peça"} esgotou e saiu da sacola.`); return false; }
+    if (i.q > p.estoque) { i.q = p.estoque; novos.push(`${p.nome}: ajustamos para ${p.estoque}, o que há em estoque.`); }
+    return true;
+  });
+  if (novos.length) { avisos = novos; salvar(); }
+  return novos.length > 0;
+}
+
+async function finalizar() {
+  if (!carregado || ajustarSacola() || !carrinho.length) return desenhar();
+  const botao = $("#finalizar"), nome = $("#nomeCliente").value.trim().slice(0, 60);
+  const ref = doc(collection(db, "pedidos"));
+  const linhas = carrinho.map((i) => { const p = achar(i.id); return `• ${i.q}x ${p.nome} (${p.ref}) - ${brl(p.preco * i.q)}`; });
+  const msg = `Olá! Quero fazer um pedido na Coisas da Nega${nome ? " (" + nome + ")" : ""}:\n\n${linhas.join("\n")}\n\nTotal: ${brl(subtotal())}\nPedido: #${ref.id.slice(0, 5)}\n\nPode me passar o valor do frete e as formas de pagamento?`;
+  botao.disabled = true;
+  try {
+    // Espera no máximo 4s: a venda pelo WhatsApp nunca fica travada pelo banco.
+    await Promise.race([
+      setDoc(ref, { cliente: nome, itens: carrinho.map(({ id, q }) => ({ id, q })), status: "pendente", criadoEm: serverTimestamp() }),
+      new Promise((ok) => setTimeout(ok, 4000))
+    ]);
+  } catch (e) { console.error(e); }
+  botao.disabled = false;
+  // Mesma aba, para o navegador não bloquear como pop-up.
+  location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.f) aplicarFiltro(t.dataset.f);
+  else if (t.dataset.id) abrirProduto(t.dataset.id);
+  else if (t.dataset.add) { $("#modalProduto").close(); add(t.dataset.add); }
+  else if (t.classList.contains("fechar")) $("#modalProduto").close();
+  else if (t.dataset.q) {
+    const it = carrinho.find((i) => i.id === t.dataset.q), p = achar(it.id);
+    it.q = Math.max(0, Math.min(p.estoque, it.q + Number(t.dataset.d)));
+    carrinho = carrinho.filter((i) => i.q > 0); salvar(); desenhar();
+  } else if (t.dataset.rm) { carrinho = carrinho.filter((i) => i.id !== t.dataset.rm); salvar(); desenhar(); }
+});
+$("#abrirCarrinho").onclick = () => { ajustarSacola(); desenhar(); abrirGaveta(); };
+$("#fecharCarrinho").onclick = $("#fundo").onclick = fecharGaveta;
+$("#finalizar").onclick = finalizar;
+$("#busca").oninput = (e) => { termo = e.target.value; vitrine(); };
+$("#modalProduto").addEventListener("click", (e) => { if (e.target.id === "modalProduto") e.target.close(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharGaveta(); });
+document.querySelectorAll(".js-zap").forEach((a) => (a.href = `https://wa.me/${CONFIG.whatsapp}`));
+
+menu(); vitrine(); desenhar();
+
+// Tempo real: qualquer baixa feita no painel aparece aqui na hora.
+onSnapshot(collection(db, "produtos"), (snap) => {
+  PRODUTOS = snap.docs.map((d) => aplicarPromo({ ...d.data(), id: d.id })).sort((a, b) => a.ref.localeCompare(b.ref));
+  carregado = true;
+  ajustarSacola(); vitrine(); desenhar();
+}, (e) => {
+  console.error(e);
+  $("#grade").innerHTML = '<p class="vazio">Não foi possível carregar as peças. Recarregue a página.</p>';
+});

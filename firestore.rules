@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dona() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /produtos/{id} {
+      allow read: if true;
+      allow delete: if dona();
+      allow create, update: if dona()
+        && request.resource.data.estoque is int && request.resource.data.estoque >= 0
+        && request.resource.data.preco is number && request.resource.data.preco > 0;
+    }
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['cliente','itens','status','criadoEm'])
+        && request.resource.data.status == 'pendente'
+        && request.resource.data.criadoEm == request.time
+        && request.resource.data.cliente is string && request.resource.data.cliente.size() <= 60
+        && request.resource.data.itens is list
+        && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() <= 30;
+      allow read, update, delete: if dona();
+    }
+  }
+}
