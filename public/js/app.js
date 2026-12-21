@@ -168,28 +168,28 @@ async function finalizar() {
     const p = achar(i.id);
     return `${i.q}x ${p.nome}\n${colunas(`   Ref: ${p.ref}`, brl(p.preco * i.q))}`;
   });
-  const msg = [
-    "Oi, Nega! Me apaixonei por umas coisinhas aqui! Separa pra mim?",
-    "",
-    "*NOVO PEDIDO | Coisas da Nega*",
-    "",
-    `*Cliente:* ${nome || "não informado"}`,
-    `*Pedido:* #${ref.id.slice(0, 5)}`,
-    `*Data:* ${new Date().toLocaleDateString("pt-BR")}`,
-    "",
-    "*ITENS*",
-    MONO,
-    traco,
-    ...linhas,
-    traco,
-    colunas("SUBTOTAL", brl(subtotal())),
-    traco,
-    MONO,
-    "*Frete:* a combinar",
-    `*Pagamento:* ${pagamento.value}`
-  ].join("\n");
+const msg = [
+  "Oi, Nega! Me apaixonei por umas coisinhas aqui 😍 Separa pra mim?",
+  "",
+  "🛍️ *NOVO PEDIDO | Coisas da Nega*",
+  "",
+  `👤 *Cliente:* ${nome || "não informado"}`,
+  `🧾 *Pedido:* #${ref.id.slice(0, 5)}`,
+  `📅 *Data:* ${new Date().toLocaleDateString("pt-BR")}`,
+  "",
+  "💎 *ITENS*",
+  MONO,
+  traco,
+  ...linhas,
+  traco,
+  colunas("SUBTOTAL", brl(subtotal())),
+  traco,
+  MONO,
+  "🚚 *Frete:* a combinar",
+  `💳 *Pagamento:* ${pagamento.value}`
+].join("\n");
   // Mesma aba, para o navegador não bloquear como pop-up.
-  location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  location.href = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(msg)}`;
 }
 
 document.addEventListener("click", (e) => {
