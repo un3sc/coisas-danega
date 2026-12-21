@@ -159,17 +159,35 @@ async function finalizar() {
   if (!carregado || ajustarSacola() || !carrinho.length) return desenhar();
   const botao = $("#finalizar"), nome = $("#nomeCliente").value.trim().slice(0, 60);
   const ref = doc(collection(db, "pedidos"));
-  const linhas = carrinho.map((i) => { const p = achar(i.id); return `• ${i.q}x ${p.nome} (${p.ref}) - ${brl(p.preco * i.q)}`; });
-  const msg = `Olá! Quero fazer um pedido na Coisas da Nega${nome ? " (" + nome + ")" : ""}:\n\n${linhas.join("\n")}\n\nTotal: ${brl(subtotal())}\nPedido: #${ref.id.slice(0, 5)}\n\nPode me passar o valor do frete e as formas de pagamento?`;
-  botao.disabled = true;
-  try {
-    // Espera no máximo 4s: a venda pelo WhatsApp nunca fica travada pelo banco.
-    await Promise.race([
-      setDoc(ref, { cliente: nome, itens: carrinho.map(({ id, q }) => ({ id, q })), status: "pendente", criadoEm: serverTimestamp() }),
-      new Promise((ok) => setTimeout(ok, 4000))
-    ]);
-  } catch (e) { console.error(e); }
-  botao.disabled = false;
+  const pagamento = $("#pagamento");
+    if (!pagamento.reportValidity()) return;
+  const MONO = "```"; // no WhatsApp, deixa as letras com a mesma largura
+  const traco = "-".repeat(26);
+  const colunas = (esq, dir) => esq + " ".repeat(Math.max(1, 26 - esq.length - dir.length)) + dir;
+  const linhas = carrinho.map((i) => {
+    const p = achar(i.id);
+    return `${i.q}x ${p.nome}\n${colunas(`   Ref: ${p.ref}`, brl(p.preco * i.q))}`;
+  });
+  const msg = [
+    "Oi, Nega! Me apaixonei por umas coisinhas aqui! Separa pra mim?",
+    "",
+    "*NOVO PEDIDO | Coisas da Nega*",
+    "",
+    `*Cliente:* ${nome || "não informado"}`,
+    `*Pedido:* #${ref.id.slice(0, 5)}`,
+    `*Data:* ${new Date().toLocaleDateString("pt-BR")}`,
+    "",
+    "*ITENS*",
+    MONO,
+    traco,
+    ...linhas,
+    traco,
+    colunas("SUBTOTAL", brl(subtotal())),
+    traco,
+    MONO,
+    "*Frete:* a combinar",
+    `*Pagamento:* ${pagamento.value}`
+  ].join("\n");
   // Mesma aba, para o navegador não bloquear como pop-up.
   location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 }

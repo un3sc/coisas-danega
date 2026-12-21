@@ -129,6 +129,7 @@ dialog::backdrop{background:rgba(30,5,12,.6)}
 .remover{background:none;border:0;color:var(--cinza);cursor:pointer;text-decoration:underline}
 .gaveta-rodape{padding:1.2rem;border-top:1px solid var(--linha);display:grid;gap:.7rem;background:#fff}
 .gaveta-rodape input{padding:.7rem;border:1px solid var(--linha);border-radius:var(--raio);font:inherit}
+.gaveta-rodape select{padding:.7rem;border:1px solid var(--linha);border-radius:var(--raio);font:inherit;background:#fff}
 .gaveta-rodape .btn{background:var(--bordo);border-color:var(--bordo);color:var(--ouro2);text-align:center}
 .total{display:flex;justify-content:space-between;font-size:1.1rem}
 
