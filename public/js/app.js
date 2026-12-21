@@ -188,6 +188,23 @@ const msg = [
   "🚚 *Frete:* a combinar",
   `💳 *Pagamento:* ${pagamento.value}`
 ].join("\n");
+
+  // Salva o pedido como pendente no painel antes de abrir o WhatsApp.
+  botao.disabled = true;
+  try {
+    // Espera no máximo 4s, para a venda nunca ficar travada pelo banco.
+    await Promise.race([
+      setDoc(ref, {
+        cliente: nome,
+        itens: carrinho.map(({ id, q }) => ({ id, q })),
+        status: "pendente",
+        criadoEm: serverTimestamp()
+      }),
+      new Promise((ok) => setTimeout(ok, 4000))
+    ]);
+  } catch (e) { console.error(e); }
+  botao.disabled = false;
+
   // Mesma aba, para o navegador não bloquear como pop-up.
   location.href = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(msg)}`;
 }
