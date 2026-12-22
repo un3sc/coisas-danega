@@ -25,6 +25,7 @@
       <button data-tela="pedidos">Pedidos <span id="bolha" class="bolha"></span></button>
       <button data-tela="historico">Vendas</button>
       <button data-tela="produtos">Estoque</button>
+      <button data-tela="editar">Editar peças</button>
       <button data-tela="promocoes">Promoções</button>
       <button data-tela="cadastro">Nova peça</button>
     </nav>
@@ -52,6 +53,18 @@
       <div class="bloco rolagem" id="estoque"></div>
     </section>
 
+    <section id="editar" hidden>
+      <form id="formEditar" class="bloco">
+        <label class="largo">Peça<select id="editarPeca" required></select></label>
+        <label>Nome<input name="nome" required></label>
+        <label>Categoria<select name="cat" required><option value="bijuteria">Bijuterias</option><option value="folheados">Folheados</option><option value="inox">Aço inox</option><option value="prata">Prata 925</option></select></label>
+        <label class="largo">Cor / Material<select name="cor"><option value="">Nenhuma</option><option>Dourado</option><option>Prata</option><option>Azul</option><option>Amarelo</option><option>Branco</option></select></label>
+        <label class="largo">Descrição<input name="desc" required></label>
+        <button>Salvar alterações</button>
+        <button type="button" id="excluir" class="sec">Excluir peça</button>
+      </form>
+    </section>
+
     <section id="promocoes" hidden>
       <form id="formPromo" class="bloco">
         <label>Peça<select id="promoPeca" required></select></label>
@@ -67,7 +80,7 @@
         <label class="largo">Modelo<select id="modelo" name="modelo"></select></label>
         <p class="largo">Referência gerada: <strong id="previaRef"></strong></p>
         <label>Nome<input name="nome" required></label>
-        <label>Categoria<select name="cat"><option value="bijuteria">Bijuterias</option><option value="semijoia">Semijoias</option><option value="inox">Aço inox</option><option value="prata">Prata 925</option></select></label>
+        <label>Categoria<select name="cat"><option value="bijuteria">Bijuterias</option><option value="folheados">Folheados</option><option value="inox">Aço inox</option><option value="prata">Prata 925</option></select></label>
         <label>Cor / Material<select id="cor" name="cor"><option value="">Nenhuma</option><option>Dourado</option><option>Prata</option><option>Azul</option><option>Amarelo</option><option>Branco</option></select></label>
         <label>Preço (R$)<input name="preco" type="number" step="0.01" min="0.01" required></label>
         <label>Quantidade<input name="estoque" type="number" min="0" required></label>

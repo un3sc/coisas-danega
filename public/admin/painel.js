@@ -1,7 +1,7 @@
 import {
   app, db, storage, collection, doc, addDoc,
   updateDoc, onSnapshot, runTransaction,
-  writeBatch, increment, serverTimestamp, deleteField
+  writeBatch, increment, serverTimestamp, deleteField, deleteDoc
 } from "./firebase.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { PRODUTOS } from "./produtos-iniciais.js";
@@ -37,7 +37,7 @@ onAuthStateChanged(auth, (u) => {
   $("#login").hidden = true; $("#painel").hidden = false;
   onSnapshot(collection(db, "produtos"), (s) => {
     produtos = s.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => a.ref.localeCompare(b.ref));
-    estoque(); vendas(); promocoes(); referencias();
+    estoque(); vendas(); promocoes(); referencias(); listaEditar();
   }, erro);
   onSnapshot(collection(db, "pedidos"), (s) => {
     pedidos = s.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => b.criadoEm?.seconds - a.criadoEm?.seconds);
@@ -118,7 +118,10 @@ function confirmar(id, linhas) {
 const estornar = (id) => runTransaction(db, async (t) => {
   const ref = doc(db, "pedidos", id), p = (await t.get(ref)).data();
   if (p?.status !== "confirmado") throw new Error("Esta venda já foi estornada.");
-  p.itens.forEach((i) => t.update(doc(db, "produtos", i.id), { estoque: increment(i.q) }));
+  const refs = p.itens.map((i) => doc(db, "produtos", i.id));
+  const pecas = await Promise.all(refs.map((r) => t.get(r)));
+  // Só devolve ao estoque as peças que ainda existem.
+  pecas.forEach((s, n) => { if (s.exists()) t.update(refs[n], { estoque: increment(p.itens[n].q) }); });
   t.update(ref, { status: "cancelado" });
 });
 
@@ -241,3 +244,39 @@ $("#listaPromos").onclick = async (e) => {
   } catch (err) { erro(err); }
 };
 
+// ===== EDITAR E EXCLUIR PEÇAS =====
+function listaEditar() {
+  const escolhida = $("#editarPeca").value;
+  $("#editarPeca").innerHTML = '<option value="">Escolha…</option>' + produtos.map((p) => `<option value="${p.id}">${esc(p.ref)} - ${esc(p.nome)}</option>`).join("");
+  $("#editarPeca").value = achar(escolhida) ? escolhida : "";
+}
+
+// Ao escolher a peça, preenche os campos com os dados atuais.
+$("#editarPeca").onchange = () => {
+  const p = achar($("#editarPeca").value), f = $("#formEditar").elements;
+  f.nome.value = p?.nome || "";
+  f.cat.value = p?.cat === "semijoia" ? "folheados" : p?.cat || "bijuteria";
+  f.cor.value = p?.cor || "";
+  f.desc.value = p?.desc || "";
+};
+
+$("#formEditar").onsubmit = async (e) => {
+  e.preventDefault();
+  const id = $("#editarPeca").value, f = e.target.elements;
+  if (!achar(id)) return avisar("Escolha uma peça.", true);
+  try {
+    await updateDoc(doc(db, "produtos", id), { nome: f.nome.value.trim(), cat: f.cat.value, cor: f.cor.value, desc: f.desc.value.trim() });
+    avisar("Alterações salvas.");
+  } catch (err) { erro(err); }
+};
+
+$("#excluir").onclick = async () => {
+  const p = achar($("#editarPeca").value);
+  if (!p) return avisar("Escolha uma peça.", true);
+  if (!confirm(`Excluir ${p.ref} - ${p.nome}? Não dá para desfazer.`)) return;
+  try {
+    await deleteDoc(doc(db, "produtos", p.id));
+    $("#formEditar").reset();
+    avisar("Peça excluída.");
+  } catch (err) { erro(err); }
+};

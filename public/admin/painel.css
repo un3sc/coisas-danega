@@ -70,3 +70,6 @@ td input{width:96px}
 
 #formPromo{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end}
 @media(max-width:800px){#formPromo{grid-template-columns:1fr}}
+
+#formEditar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){#formEditar{grid-template-columns:1fr}}
