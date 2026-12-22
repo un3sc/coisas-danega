@@ -156,3 +156,7 @@ dialog::backdrop{background:rgba(30,5,12,.6)}
 
 .zap-flutuante::after{content:attr(data-dica);position:absolute;right:calc(100% + 10px);white-space:nowrap;background:var(--bordo);color:var(--ouro2);padding:.4rem .8rem;border-radius:4px;font-size:.85rem;opacity:0;pointer-events:none;transition:.2s}
 .zap-flutuante:hover::after,.zap-flutuante:focus-visible::after{opacity:1}
+
+/* Peças esgotadas */
+.foto.esgotado img,.foto.esgotado svg{filter:grayscale(1);opacity:.55}
+.foto.esgotado .selo{top:50%;left:0;right:0;transform:translateY(-50%);background:var(--bordo);color:#fff;text-align:center;border-radius:0;padding:.5rem}

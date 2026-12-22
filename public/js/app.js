@@ -58,8 +58,9 @@ function foto(p) {
       >`
     : ICONE;
 
-  return `
-    <div class="foto" style="--c1:${c1};--c2:${c2}">
+    return `
+    
+    <div class="foto${p.estoque === 0 ? " esgotado" : ""}" style="--c1:${c1};--c2:${c2}">
       ${imagem}
       ${selo ? `<span class="selo">${selo}</span>` : ""}
     </div>
