@@ -1,75 +1,427 @@
-:root{--vinho:#4a0e1b;--fundo:#f7f5f5;--tinta:#241419;--suave:#7d6a70;--linha:#e8e0e2;--ouro:#b08a4a;--erro:#a3132b}
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-body{font:15px/1.5 Jost,system-ui,sans-serif;background:var(--fundo);color:var(--tinta)}
-h1,h2,.marca{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1}
-h1{font-size:34px} h2{font-size:22px;margin-bottom:14px}
-.marca{font-size:26px;font-weight:700}
-input,select{font:inherit;width:100%;padding:9px 12px;border:1px solid var(--linha);border-radius:6px;background:#fff;color:inherit}
-button{font:inherit;font-weight:500;padding:9px 16px;border:1px solid var(--vinho);border-radius:6px;background:var(--vinho);color:#fff;cursor:pointer}
-button:hover{filter:brightness(1.2)} button:disabled{opacity:.5}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.sec{background:transparent;color:var(--vinho)}
-label{display:block;color:var(--suave);font-size:13px}
-
-#login{max-width:360px;margin:12vh auto;padding:36px;background:#fff;border-top:4px solid var(--vinho);border-radius:8px;display:grid;gap:14px}
-#login .marca{color:var(--vinho)}
-
-#painel{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-aside{background:var(--vinho);color:#fff;padding:26px 14px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
-aside .marca{padding:0 10px}
-nav{display:grid;gap:4px}
-aside button{background:transparent;border:0;text-align:left;color:#f1dfe3}
-aside button.ativo{background:#fff;color:var(--vinho)}
-#sair{margin-top:auto}
-.bolha{float:right;background:var(--ouro);color:#fff;border-radius:20px;padding:0 8px;font-size:12px}
-.bolha:empty{display:none}
-
-main{padding:28px 32px;max-width:1100px;width:100%}
-header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
-header input{width:auto;margin-left:6px}
-.bloco{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:20px;margin-bottom:16px}
-.indicadores{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;background:#fff;border:1px solid var(--linha);border-radius:10px;margin-bottom:16px}
-.indicadores div{padding:18px 20px;border-left:1px solid var(--linha);color:var(--suave)}
-.indicadores div:first-child{border:0}
-.indicadores b{display:block;font:700 34px "Cormorant Garamond",serif;color:var(--vinho);font-variant-numeric:lining-nums}
-.grafico{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:1px solid var(--linha)}
-.grafico i{flex:1;background:var(--vinho);border-radius:3px 3px 0 0;min-height:1px}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.linha{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linha)}
-.pedidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.pedidos .card{background:#fff;border:1px solid var(--linha);border-top:3px solid var(--ouro);border-radius:8px;padding:18px}
-.card input{width:70px}
-.card .total{font-size:18px;font-weight:600;margin:12px 0}
-.rolagem{overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{text-align:left;font-weight:500;color:var(--suave);font-size:13px}
-th,td{padding:11px 8px;border-bottom:1px solid var(--linha)}
-td input{width:96px}
-.status{font-size:12px;padding:3px 10px;border-radius:20px;background:#e7f1e9;color:#1f6b3a}
-.status.baixo{background:#fbf0d9;color:#85590a}
-.status.zero{background:#fbe4e8;color:var(--erro)}
-#busca{max-width:340px;margin-bottom:12px}
-#nova{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.largo,#nova button{grid-column:1/-1}
-#aviso{position:fixed;right:16px;bottom:16px;max-width:340px;padding:14px 18px;border-radius:8px;background:var(--tinta);color:#fff}
-#aviso.falha{background:var(--erro)}
-.vazio{color:var(--suave)}
-
-@media(max-width:800px){
-  #painel{display:block}
-  aside{position:static;height:auto;gap:12px;padding:16px}
-  nav{display:flex;overflow-x:auto}
-  nav button{white-space:nowrap}
-  .bolha{float:none}
-  main{padding:18px 14px}
-  .indicadores{grid-template-columns:1fr 1fr}
-  .indicadores div:first-child{grid-column:1/-1}
-  .duas,#nova{grid-template-columns:1fr}
+:root {
+  --vinho: #4a0e1b;
+  --fundo: #f7f5f5;
+  --tinta: #241419;
+  --suave: #7d6a70;
+  --linha: #e8e0e2;
+  --ouro: #b08a4a;
+  --erro: #a3132b;
 }
 
-#formPromo{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end}
-@media(max-width:800px){#formPromo{grid-template-columns:1fr}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
 
-#formEditar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:800px){#formEditar{grid-template-columns:1fr}}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font: 15px/1.5 Jost, system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--tinta);
+}
+
+h1,
+h2,
+.marca {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 34px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.marca {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+input,
+select {
+  font: inherit;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  font-weight: 500;
+  padding: 9px 16px;
+  border: 1px solid var(--vinho);
+  border-radius: 6px;
+  background: var(--vinho);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+}
+
+.sec {
+  background: transparent;
+  color: var(--vinho);
+}
+
+label {
+  display: block;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+/* tela de login */
+#login {
+  max-width: 360px;
+  margin: 12vh auto;
+  padding: 36px;
+  background: #fff;
+  border-top: 4px solid var(--vinho);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+}
+
+#login .marca {
+  color: var(--vinho);
+}
+
+/* estrutura do painel e menu lateral */
+#painel {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+aside {
+  background: var(--vinho);
+  color: #fff;
+  padding: 26px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+aside .marca {
+  padding: 0 10px;
+}
+
+nav {
+  display: grid;
+  gap: 4px;
+}
+
+aside button {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: #f1dfe3;
+}
+
+aside button.ativo {
+  background: #fff;
+  color: var(--vinho);
+}
+
+#sair {
+  margin-top: auto;
+}
+
+.bolha {
+  float: right;
+  background: var(--ouro);
+  color: #fff;
+  border-radius: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.bolha:empty {
+  display: none;
+}
+
+/* conteúdo principal */
+main {
+  padding: 28px 32px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+header input {
+  width: auto;
+  margin-left: 6px;
+}
+
+.bloco {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+/* indicadores e gráfico */
+.indicadores {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.indicadores div {
+  padding: 18px 20px;
+  border-left: 1px solid var(--linha);
+  color: var(--suave);
+}
+
+.indicadores div:first-child {
+  border: 0;
+}
+
+.indicadores b {
+  display: block;
+  font: 700 34px "Cormorant Garamond", serif;
+  color: var(--vinho);
+  font-variant-numeric: lining-nums;
+}
+
+.grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 170px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.grafico i {
+  flex: 1;
+  background: var(--vinho);
+  border-radius: 3px 3px 0 0;
+  min-height: 1px;
+}
+
+.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* pedidos */
+.pedidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.pedidos .card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--ouro);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.card input {
+  width: 70px;
+}
+
+.card .total {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* tabelas e status */
+.rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--linha);
+}
+
+td input {
+  width: 96px;
+}
+
+.status {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #e7f1e9;
+  color: #1f6b3a;
+}
+
+.status.baixo {
+  background: #fbf0d9;
+  color: #85590a;
+}
+
+.status.zero {
+  background: #fbe4e8;
+  color: var(--erro);
+}
+
+/* busca, formulário de nova peça e avisos */
+#busca {
+  max-width: 340px;
+  margin-bottom: 12px;
+}
+
+#nova {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.largo,
+#nova button {
+  grid-column: 1 / -1;
+}
+
+#aviso {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 340px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: #fff;
+}
+
+#aviso.falha {
+  background: var(--erro);
+}
+
+.vazio {
+  color: var(--suave);
+}
+
+/* telas menores */
+@media (max-width: 800px) {
+  #painel {
+    display: block;
+  }
+
+  aside {
+    position: static;
+    height: auto;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  nav button {
+    white-space: nowrap;
+  }
+
+  .bolha {
+    float: none;
+  }
+
+  main {
+    padding: 18px 14px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .indicadores div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .duas,
+  #nova {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* formulário de promoção */
+#formPromo {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+@media (max-width: 800px) {
+  #formPromo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* formulário de edição */
+#formEditar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 800px) {
+  #formEditar {
+    grid-template-columns: 1fr;
+  }
+}
