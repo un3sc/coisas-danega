@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s);
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const CORES = { bijuteria: ["#7a1a30", "#4a0e1b"], semijoia: ["#5a1226", "#2e0710"], inox: ["#4a3a40", "#26181d"], prata: ["#5c4b52", "#33242a"] };
 const ICONE = '<svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="12"/><path d="M18 14l6-6 6 6-6 6z"/></svg>';
-const FILTROS = [["todos", "Tudo"], ["novo", "Novidades"], ["bijuteria", "Bijuterias"], ["semijoia", "Semijoias"], ["inox", "Aço inox"], ["prata", "Prata 925"], ["top", "Mais vendidos"], ["promo", "Promoções"]];
+const FILTROS = [["todos", "Tudo"], ["novo", "Novidades"], ["bijuteria", "Bijuterias"], ["folheados", "Folheados"], ["inox", "Aço inox"], ["prata", "Prata 925"], ["top", "Mais vendidos"], ["promo", "Promoções"]];
 
 let filtro = "todos", termo = "";
 let carrinho = [];
