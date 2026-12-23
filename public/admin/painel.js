@@ -289,3 +289,9 @@ $("#excluir").onclick = async () => {
     avisar("Peça excluída.");
   } catch (err) { erro(err); }
 };
+
+// Menu do celular: o ☰ abre/fecha; escolher uma tela fecha.
+$("#abrirMenu").onclick = () => $("aside").classList.toggle("aberto");
+$("aside nav").addEventListener("click", (e) => {
+  if (e.target.closest("button")) $("aside").classList.remove("aberto");
+});

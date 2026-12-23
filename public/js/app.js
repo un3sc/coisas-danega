@@ -317,3 +317,11 @@ onSnapshot(collection(db, "produtos"), (snap) => {
   console.error(e);
   $("#grade").innerHTML = '<p class="vazio">Não foi possível carregar as peças. Recarregue a página.</p>';
 });
+
+// Menu do celular: o ☰ abre/fecha; escolher uma opção fecha.
+$("#abrirMenu").onclick = () => $("#abrirMenu").setAttribute("aria-expanded", $("#menu").classList.toggle("aberto"));
+$("#menu").addEventListener("click", (e) => {
+  if (!e.target.closest("button")) return;
+  $("#menu").classList.remove("aberto");
+  $("#abrirMenu").setAttribute("aria-expanded", "false");
+});
