@@ -3,9 +3,9 @@ import { db, collection, doc, setDoc, onSnapshot, serverTimestamp } from "./fire
 let PRODUTOS = [], carregado = false, avisos = [];
 const $ = (s) => document.querySelector(s);
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const CORES = { bijuteria: ["#7a1a30", "#4a0e1b"], semijoia: ["#5a1226", "#2e0710"], inox: ["#4a3a40", "#26181d"], prata: ["#5c4b52", "#33242a"] };
+const CORES = { bijuteria: ["#7a1a30", "#4a0e1b"], semijoia: ["#5a1226", "#2e0710"], inox: ["#4a3a40", "#26181d"], prata: ["#5c4b52", "#33242a"], cosmeticos: ["#8a3a4d", "#4a0e1b"] };
 const ICONE = '<svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="12"/><path d="M18 14l6-6 6 6-6 6z"/></svg>';
-const FILTROS = [["todos", "Tudo"], ["novo", "Novidades"], ["bijuteria", "Bijuterias"], ["folheados", "Folheados"], ["inox", "Aço inox"], ["prata", "Prata 925"], ["top", "Mais vendidos"], ["promo", "Promoções"]];
+const FILTROS = [["todos", "Tudo"], ["novo", "Novidades"], ["bijuteria", "Bijuterias"], ["folheados", "Folheados"], ["inox", "Aço inox"], ["prata", "Prata 925"], ["cosmeticos", "Cosméticos"], ["top", "Mais vendidos"], ["promo", "Promoções"]];
 
 let filtro = "todos", termo = "";
 let carrinho = [];
@@ -118,11 +118,85 @@ function aplicarFiltro(f) { filtro = f; menu(); vitrine(); $("#vitrine").scrollI
 
 function abrirProduto(id) {
   const p = achar(id), m = $("#modalProduto");
+  const situacao = p.estoque === 0 ? "Esgotado" : p.estoque === 1 ? "Resta 1 unidade" : p.estoque <= 3 ? `Restam ${p.estoque} unidades` : "Disponível";
+  const textoZap = encodeURIComponent(`Olha essa peça da Coisas da Nega: ${p.nome} ${linkProduto(p)}`);
   m.innerHTML = `<div class="modal">${foto(p)}<div class="modal-info"><button class="fechar" aria-label="Fechar">✕</button>
     <small>${CATEGORIAS[p.cat]} · Ref. ${p.ref}</small><h2>${p.nome}</h2>${precoHtml(p)}<p>${p.desc}</p>
-    ${p.cor ? `<p><b>Cor:</b> ${p.cor}</p>` : ""}${p.estoque > 0 ? (p.estoque <= 3 ? `Restam ${p.estoque} unidades` : "Disponível") : "Esgotado"}</p>
-    <button class="btn" data-add="${p.id}" ${p.estoque === 0 ? "disabled" : ""}>Adicionar à sacola</button></div></div>`;
+    ${p.cor ? `<p><b>Cor:</b> ${p.cor}</p>` : ""}<p>${situacao}</p>
+    <button class="btn" data-add="${p.id}" ${p.estoque === 0 ? "disabled" : ""}>Adicionar à sacola</button>
+    <div class="compartilhar">
+      <button type="button" data-share="${p.id}">Compartilhar</button>
+      <a href="https://wa.me/?text=${textoZap}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    </div></div></div>`;
   m.showModal();
+  montarCarrossel(p);
+}
+
+// ===== CARROSSEL =====
+const testarImagem = (url) => new Promise((ok) => {
+  const i = new Image();
+  i.onload = () => ok(url);
+  i.onerror = () => ok(null);
+  i.src = url;
+});
+
+async function montarCarrossel(p) {
+  const area = $("#modalProduto .foto"), img = area?.querySelector("img");
+  const ref = String(p.ref || "").trim().toUpperCase();
+  if (!img || !ref) return;
+
+  // Fotos extras: REF_2, REF_3 ... REF_6
+  const achadas = await Promise.all([2, 3, 4, 5, 6].map(async (n) => {
+    const testes = await Promise.all(EXTENSOES_IMAGEM.map((ext) => testarImagem(`img/produtos/${ref}_${n}.${ext}`)));
+    return testes.find(Boolean);
+  }));
+  const extras = achadas.filter(Boolean);
+  if (!extras.length || !area.isConnected) return;
+
+  let atual = 0, principal = "";
+  area.insertAdjacentHTML("beforeend", `<button type="button" class="seta ant" aria-label="Foto anterior">‹</button><button type="button" class="seta prox" aria-label="Próxima foto">›</button><span class="contador">1 / ${extras.length + 1}</span>`);
+
+  const mostrar = (n) => {
+    principal ||= img.getAttribute("src");
+    const fotos = [principal, ...extras];
+    atual = (n + fotos.length) % fotos.length;
+    img.src = fotos[atual];
+    area.querySelector(".contador").textContent = `${atual + 1} / ${fotos.length}`;
+  };
+  area.querySelector(".ant").onclick = () => mostrar(atual - 1);
+  area.querySelector(".prox").onclick = () => mostrar(atual + 1);
+
+  // Arrastar com o dedo no celular
+  let inicioX = 0;
+  area.ontouchstart = (e) => (inicioX = e.touches[0].clientX);
+  area.ontouchend = (e) => {
+    const dx = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
+  };
+}
+
+// ===== COMPARTILHAR =====
+function linkProduto(p) {
+  return `${location.origin}/?p=${encodeURIComponent(p.ref)}`;
+}
+
+async function compartilhar(id, botao) {
+  const p = achar(id), url = linkProduto(p);
+  try {
+    if (navigator.share) return await navigator.share({ title: p.nome, text: `Olha essa peça da Coisas da Nega: ${p.nome}`, url });
+    await navigator.clipboard.writeText(url);
+    botao.textContent = "Link copiado!";
+  } catch (e) { console.error(e); }
+}
+
+// Abre a peça quando a pessoa chega por um link compartilhado.
+let linkAberto = false;
+function abrirPeloLink() {
+  if (linkAberto) return;
+  linkAberto = true;
+  const ref = new URLSearchParams(location.search).get("p");
+  const p = ref && PRODUTOS.find((x) => String(x.ref).toUpperCase() === ref.toUpperCase());
+  if (p) abrirProduto(p.id);
 }
 
 function add(id) {
@@ -197,6 +271,7 @@ const msg = [
     await Promise.race([
       setDoc(ref, {
         cliente: nome,
+        pagamento: pagamento.value,
         itens: carrinho.map(({ id, q }) => ({ id, q })),
         status: "pendente",
         criadoEm: serverTimestamp()
@@ -214,7 +289,8 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.f) aplicarFiltro(t.dataset.f);
   else if (t.dataset.id) abrirProduto(t.dataset.id);
-  else if (t.dataset.add) { $("#modalProduto").close(); add(t.dataset.add); }
+  else if (t.dataset.add) { $("#modalProduto").close(); add(t.dataset.add);}
+  else if (t.dataset.share) compartilhar(t.dataset.share, t);
   else if (t.classList.contains("fechar")) $("#modalProduto").close();
   else if (t.dataset.q) {
     const it = carrinho.find((i) => i.id === t.dataset.q), p = achar(it.id);
@@ -236,7 +312,7 @@ menu(); vitrine(); desenhar();
 onSnapshot(collection(db, "produtos"), (snap) => {
   PRODUTOS = snap.docs.map((d) => aplicarPromo({ ...d.data(), id: d.id })).sort((a, b) => a.ref.localeCompare(b.ref));
   carregado = true;
-  ajustarSacola(); vitrine(); desenhar();
+  ajustarSacola(); vitrine(); desenhar(); abrirPeloLink();
 }, (e) => {
   console.error(e);
   $("#grade").innerHTML = '<p class="vazio">Não foi possível carregar as peças. Recarregue a página.</p>';

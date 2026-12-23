@@ -38,12 +38,15 @@ service cloud.firestore {
           'cliente',
           'itens',
           'status',
-          'criadoEm'
+          'criadoEm',
+          'pagamento'
         ])
         && request.resource.data.status == 'pendente'
         && request.resource.data.criadoEm == request.time
         && request.resource.data.cliente is string
         && request.resource.data.cliente.size() <= 60
+        && request.resource.data.get('pagamento', '') is string
+        && request.resource.data.get('pagamento', '').size() <= 30
         && request.resource.data.itens is list
         && request.resource.data.itens.size() > 0
         && request.resource.data.itens.size() <= 30

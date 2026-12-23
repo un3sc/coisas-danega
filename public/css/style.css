@@ -322,7 +322,7 @@ svg {
 
 .colecoes-grade {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: .8rem;
 }
 
@@ -363,6 +363,12 @@ svg {
   --c1: #5c4b52;
   --c2: #33242a;
 }
+
+.t5 { 
+  --c1: #8a3a4d; 
+  --c2: #4a0e1b; 
+}
+
 
 .tile-img {
   position: absolute;
@@ -998,3 +1004,12 @@ dialog::backdrop {
   border-radius: 0;
   padding: .5rem;
 }
+
+.seta { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(251,246,244,.9); color: var(--bordo); font-size: 1.5rem; cursor: pointer; z-index: 1; }
+.seta.ant { left: .6rem; }
+.seta.prox { right: .6rem; }
+.contador { position: absolute; right: .6rem; bottom: .6rem; background: rgba(30,5,12,.65); color: #fff; font-size: .75rem; padding: .1rem .6rem; border-radius: 99px; }
+.compartilhar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.compartilhar button, .compartilhar a { flex: 1; text-align: center; background: none; border: 1px solid var(--bordo); border-radius: var(--raio); color: var(--bordo); padding: .6rem; font: inherit; font-size: .85rem; text-decoration: none; cursor: pointer; }
+
+@media (max-width: 760px) { .t5 { grid-column: 1 / -1; aspect-ratio: 3 / 2; } }

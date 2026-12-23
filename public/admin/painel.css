@@ -425,3 +425,7 @@ td input {
     grid-template-columns: 1fr;
   }
 }
+
+.venda { border-bottom: 1px solid var(--linha); padding: 12px 0; }
+.venda summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.venda p { margin: 8px 0; }

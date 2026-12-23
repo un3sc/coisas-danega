@@ -82,7 +82,16 @@ function vendas() {
     return `<div class="card"><h2>${esc(p.cliente || "Sem nome")}</h2><small>Pedido #${p.id.slice(0, 5)}, ${p.criadoEm?.toDate().toLocaleString("pt-BR") || "agora"}</small>${itens}<p class="total">${brl(soma)}</p><button data-confirmar="${p.id}">Confirmar venda</button> <button class="sec" data-cancelar="${p.id}">Cancelar</button></div>`;
   }).join("") || vazio("Nenhum pedido pendente. Os novos pedidos da loja aparecem aqui.");
 
-  $("#vendas").innerHTML = doMes.length ? `<table><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Total</th><th></th></tr>${doMes.map((p) => `<tr><td>#${p.id.slice(0, 5)}</td><td>${esc(p.cliente || "Sem nome")}</td><td>${p.confirmadoEm.toDate().toLocaleDateString("pt-BR")}</td><td>${brl(p.total)}</td><td><button class="sec" data-estornar="${p.id}">Estornar</button></td></tr>`).join("")}</table>` : vazio("Nenhuma venda neste mês.");
+  const abertas = [...document.querySelectorAll("#vendas details[open]")].map((d) => d.dataset.venda);
+  $("#vendas").innerHTML = doMes.map((p) => `<details class="venda" data-venda="${p.id}" ${abertas.includes(p.id) ? "open" : ""}>
+    <summary><span>#${p.id.slice(0, 5)} · ${esc(p.cliente || "Sem nome")}</span><span>${p.confirmadoEm.toDate().toLocaleDateString("pt-BR")} · <b>${brl(p.total)}</b></span></summary>
+    <p><b>Cliente:</b> ${esc(p.cliente || "Sem nome")}</p>
+    <p><b>Data:</b> ${p.confirmadoEm.toDate().toLocaleString("pt-BR")}</p>
+    <p><b>Forma de pagamento:</b> ${esc(p.pagamento || "Não informada")}</p>
+    <table><tr><th>Produto</th><th>Qtd.</th><th>Preço un.</th><th>Subtotal</th></tr>${p.itens.map((i) => `<tr><td>${esc(i.nome)}</td><td>${i.q}</td><td>${brl(i.preco)}</td><td>${brl(i.preco * i.q)}</td></tr>`).join("")}</table>
+    <p><b>Total:</b> ${brl(p.total)}</p>
+    <button class="sec" data-estornar="${p.id}">Estornar</button>
+  </details>`).join("") || vazio("Nenhuma venda neste mês.");
 
   const soma = {};
   pecas.forEach((i) => (soma[i.nome] = (soma[i.nome] || 0) + i.q));
